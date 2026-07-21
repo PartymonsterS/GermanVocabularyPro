@@ -1,4 +1,4 @@
-package com.example.myapplication
+package com.partymonsters.germanvocabularypro
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
