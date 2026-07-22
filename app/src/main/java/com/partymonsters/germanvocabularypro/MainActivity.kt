@@ -18,6 +18,8 @@ import com.partymonsters.germanvocabularypro.ui.theme.MyApplicationTheme
 import com.partymonsters.germanvocabularypro.viewmodel.WordViewModel
 import com.partymonsters.germanvocabularypro.viewmodel.WordViewModelFactory
 import com.partymonsters.germanvocabularypro.ui.WordListScreen
+import com.partymonsters.germanvocabularypro.ui.navigation.AppNavigation
+
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,15 +36,12 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             MyApplicationTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    WordListScreen(
+                    AppNavigation(
                         viewModel = wordViewModel,
-                        modifier = Modifier.padding(innerPadding)
                     )
                 }
             }
         }
-    }
 }
 
 @Composable

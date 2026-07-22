@@ -11,31 +11,60 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.partymonsters.germanvocabularypro.viewmodel.WordViewModel
+import androidx.navigation.NavController
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.layout.padding
 
 @Composable
 fun WordListScreen(
     viewModel: WordViewModel,
+    navController: NavController,
     modifier: Modifier = Modifier
 ) {
     val words by viewModel.allWords.collectAsStateWithLifecycle(
         initialValue = emptyList()
     )
 
-    if (words.isEmpty()) {
-        Box(
-            modifier = modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            Text("No words yet")
-        }
-    } else {
-        LazyColumn(
-            modifier = modifier.fillMaxSize()
-        ) {
-            items(words) { word ->
-                Text(
-                    text = "${word.germanWord} — ${word.translation}"
+    Scaffold(
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = {
+                    navController.navigate("add_word")
+                }
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = "Add word"
                 )
+            }
+        }
+    ) { innerPadding ->
+
+        if (words.isEmpty()) {
+            Box(
+                modifier = modifier
+                    .padding(innerPadding)
+                    .fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text("No words yet")
+            }
+        } else {
+            LazyColumn(
+                modifier = modifier
+                    .padding(innerPadding)
+                    .fillMaxSize()
+            ) {
+                items(words) { word ->
+                    Text(
+                        text = "${word.germanWord} — ${word.translation}"
+                    )
+                }
             }
         }
     }
